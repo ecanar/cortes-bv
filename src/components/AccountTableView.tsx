@@ -128,7 +128,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
           .toLowerCase();
       const tokens = normalizeText(noteQuery).split(" ").filter(Boolean);
       list = list.filter((tx) => {
-        const haystack = normalizeText(tx.note);
+        const haystack = normalizeText(`${tx.note ?? ""} ${tx.description ?? ""}`);
         return tokens.every((tok) => haystack.includes(tok));
       });
     }
@@ -304,13 +304,13 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             </select>
           </div>
 
-          {/* Filtro por nota */}
+          {/* Buscador por nota o descripción */}
           <div className="min-w-[200px] flex-1">
             <label
               htmlFor="filter-note"
               className="block text-xs font-bold text-slate-700 mb-0.5"
             >
-              Filtrar por nota
+              Buscar (nota o descripción)
             </label>
             <div className="relative">
               <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -319,7 +319,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                 type="text"
                 value={noteQuery}
                 onChange={(e) => setNoteQuery(e.target.value)}
-                placeholder="Buscar palabra en nota..."
+                placeholder="Ej: internet, luz, diners..."
                 className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-9 pr-3 text-base text-slate-900"
               />
             </div>

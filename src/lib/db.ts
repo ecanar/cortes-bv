@@ -122,7 +122,7 @@ function filterAndSortTransactions(
           .toLowerCase();
       const tokens = normalizeText(raw).split(" ").filter(Boolean);
       list = list.filter((tx) => {
-        const haystack = normalizeText(tx.note);
+        const haystack = normalizeText(`${tx.note ?? ""} ${tx.description ?? ""}`);
         return tokens.every((tok) => haystack.includes(tok));
       });
     }
