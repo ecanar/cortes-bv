@@ -57,15 +57,38 @@ export default function HomePage() {
         tabletUnlocked: boolean;
         adminUnlocked: boolean;
       };
-      const isOk = data.tabletUnlocked || data.adminUnlocked;
-      setUnlocked(isOk);
-      if (isOk) {
+      const tabUnlocked =
+        typeof window !== "undefined" &&
+        window.sessionStorage.getItem("cortesbv_tab_unlocked") === "1";
+
+      if (data.adminUnlocked) {
+        setUnlocked(true);
         await fetchAccounts();
+        return;
       }
+
+      if (data.tabletUnlocked && tabUnlocked) {
+        setUnlocked(true);
+        await fetchAccounts();
+        return;
+      }
+
+      // Si se cerró y volvió a abrir la ventana/app, cerrar sesión de tablet y pedir PIN
+      if (data.tabletUnlocked && !tabUnlocked) {
+        await fetch("/api/auth/logout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ scope: "tablet" }),
+        }).catch(() => {});
+      }
+      setUnlocked(false);
     } catch {
-      // Si no hay internet pero hay caché guardada en la tablet, permitir consultar en modo offline
+      // Si no hay internet pero ya desbloqueó en esta ventana y hay caché, permitir consultar offline
+      const tabUnlocked =
+        typeof window !== "undefined" &&
+        window.sessionStorage.getItem("cortesbv_tab_unlocked") === "1";
       const cached = loadAccountsCache();
-      if (cached && cached.data.length > 0) {
+      if (tabUnlocked && cached && cached.data.length > 0) {
         setUnlocked(true);
         setAccounts(cached.data);
         setOfflineMode(true);
@@ -83,6 +106,9 @@ export default function HomePage() {
   }, [checkSession]);
 
   async function handleLock() {
+    if (typeof window !== "undefined") {
+      window.sessionStorage.removeItem("cortesbv_tab_unlocked");
+    }
     try {
       await fetch("/api/auth/logout", {
         method: "POST",
@@ -107,6 +133,9 @@ export default function HomePage() {
     return (
       <PinPad
         onSuccess={() => {
+          if (typeof window !== "undefined") {
+            window.sessionStorage.setItem("cortesbv_tab_unlocked", "1");
+          }
           setUnlocked(true);
           void fetchAccounts();
         }}

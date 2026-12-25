@@ -15,15 +15,15 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "PIN incorrecto. Intenta de nuevo." }, { status: 401 });
     }
 
-    const ttlSeconds = 60 * 60 * 12; // 12 horas
+    const ttlSeconds = 60 * 60 * 12; // Vigencia máxima del token si la ventana sigue abierta
     const token = signSessionToken("tablet", ttlSeconds);
     const res = NextResponse.json({ ok: true });
+    // Sin maxAge: cookie de sesión que se borra al cerrar la app/ventana
     res.cookies.set(TABLET_COOKIE, token, {
       httpOnly: true,
       sameSite: "lax",
       secure: process.env.NODE_ENV === "production",
       path: "/",
-      maxAge: ttlSeconds,
     });
     return res;
   } catch (err) {
