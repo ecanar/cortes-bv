@@ -425,6 +425,9 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                     <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide">
                       Descripción
                     </th>
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide w-48 lg:w-56">
+                      Nota
+                    </th>
                     <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
                       Débito
                     </th>
@@ -435,8 +438,8 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                       Saldo
                     </th>
                     {canEditNotes && (
-                      <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-28">
-                        Nota
+                      <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-24">
+                        Acción
                       </th>
                     )}
                   </tr>
@@ -461,7 +464,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                           {formatDateDisplay(tx.txDate)}
                         </td>
 
-                        {/* Descripción + Nota destacada debajo + detalle opcional al tocar */}
+                        {/* Descripción + detalle opcional al tocar */}
                         <td className="py-2 px-3.5 align-top">
                           <button
                             type="button"
@@ -476,13 +479,6 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                             </div>
                           </button>
 
-                          {tx.note && (
-                            <div className="mt-1 inline-flex items-start gap-1.5 rounded-lg bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-sm font-bold text-amber-950">
-                              <StickyNote className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
-                              <span>{tx.note}</span>
-                            </div>
-                          )}
-
                           {isExpanded && (tx.oficina || tx.docNumber) && (
                             <div className="mt-1 text-xs text-slate-600 flex flex-wrap gap-3">
                               {tx.oficina && (
@@ -496,6 +492,16 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                                 </span>
                               )}
                             </div>
+                          )}
+                        </td>
+
+                        {/* Nota (visible para todos; solo lectura para usuario normal) */}
+                        <td className="py-2 px-3 align-top">
+                          {tx.note && (
+                            <span className="inline-flex items-start gap-1 rounded-lg bg-amber-100 border border-amber-300 px-2 py-0.5 text-sm font-bold text-amber-950 leading-snug break-words">
+                              <StickyNote className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
+                              <span>{tx.note}</span>
+                            </span>
                           )}
                         </td>
 
