@@ -512,7 +512,7 @@ export function AdminDashboard() {
                 onChange={(e) => setRemember(e.target.checked)}
                 className="w-4 h-4 rounded accent-blue-700"
               />
-              Recordar sesión en este dispositivo (30 días)
+              Recordar sesión en este dispositivo (1 día)
             </label>
 
             {loginError && (

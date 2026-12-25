@@ -15,7 +15,7 @@ export async function POST(req: Request) {
       return NextResponse.json({ error: "Contraseña incorrecta." }, { status: 401 });
     }
 
-    const ttlSeconds = body.remember === false ? 60 * 60 * 8 : 60 * 60 * 24 * 30; // 30 días por defecto
+    const ttlSeconds = body.remember === false ? 60 * 60 * 8 : 60 * 60 * 24; // 1 día por defecto
     const token = signSessionToken("admin", ttlSeconds);
     const res = NextResponse.json({ ok: true });
     res.cookies.set(ADMIN_COOKIE, token, {
