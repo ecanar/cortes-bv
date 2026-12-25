@@ -219,29 +219,29 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
-      {/* Cabecera superior con color de cuenta */}
+      {/* Cabecera superior compacta con color de cuenta */}
       <header
-        className="text-white px-6 py-4 shadow-md"
+        className="text-white px-5 py-2 shadow-md"
         style={{ backgroundColor: account.color }}
       >
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-4">
-          <div className="flex items-center gap-4">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
             <Link
               href="/"
-              className="inline-flex items-center gap-2.5 rounded-2xl bg-white text-slate-950 hover:bg-slate-100 px-5 py-3.5 text-xl font-extrabold shadow-sm transition active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-white text-slate-950 hover:bg-slate-100 px-4 py-2 text-base font-extrabold shadow-sm transition active:scale-95"
             >
-              <ArrowLeft className="w-6 h-6" />
+              <ArrowLeft className="w-5 h-5" />
               Volver
             </Link>
 
             <div>
-              <div className="flex items-center gap-2.5">
-                <h1 className="text-2xl md:text-3xl font-black leading-tight">{account.name}</h1>
-                <span className="text-base font-bold uppercase bg-black/25 px-3 py-0.5 rounded-full">
+              <div className="flex items-center gap-2">
+                <h1 className="text-xl md:text-2xl font-black leading-tight">{account.name}</h1>
+                <span className="text-xs font-bold uppercase bg-black/25 px-2.5 py-0.5 rounded-full">
                   {typeLabel}
                 </span>
               </div>
-              <p className="text-base md:text-lg text-white/90 font-medium">
+              <p className="text-xs md:text-sm text-white/90 font-medium leading-tight">
                 {account.latestTxDate
                   ? `Último corte: ${formatDateDisplay(account.latestTxDate)}`
                   : "Aún sin cortes cargados"}
@@ -249,19 +249,19 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             </div>
           </div>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-3">
             {offlineMode && (
-              <div className="inline-flex items-center gap-2 rounded-2xl bg-amber-100 text-amber-950 px-4 py-2 text-base font-bold">
-                <WifiOff className="w-5 h-5" />
+              <div className="inline-flex items-center gap-1.5 rounded-xl bg-amber-100 text-amber-950 px-3 py-1.5 text-sm font-bold">
+                <WifiOff className="w-4 h-4" />
                 Sin internet
               </div>
             )}
 
-            <div className="rounded-2xl bg-black/20 px-5 py-2.5 text-right">
-              <div className="text-sm font-bold uppercase tracking-wider text-white/85">
+            <div className="rounded-xl bg-black/20 px-4 py-1 text-right">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-white/85 leading-tight">
                 Saldo actual
               </div>
-              <div className="text-3xl md:text-4xl font-black tabular-nums leading-tight">
+              <div className="text-2xl md:text-3xl font-black tabular-nums leading-tight">
                 {account.latestBalanceCents !== null
                   ? formatAmount(account.latestBalanceCents)
                   : "—"}
@@ -271,14 +271,14 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
         </div>
       </header>
 
-      {/* Barra de filtros horizontal grande y simple */}
-      <section className="bg-white border-b-2 border-slate-200 px-6 py-4 shadow-xs">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-end gap-4">
+      {/* Barra de filtros horizontal compacta */}
+      <section className="bg-white border-b-2 border-slate-200 px-5 py-2 shadow-xs">
+        <div className="max-w-[1440px] mx-auto flex flex-wrap items-end gap-3">
           {/* Selector de mes */}
-          <div className="min-w-[260px] flex-1">
+          <div className="min-w-[230px] flex-1">
             <label
               htmlFor="filter-month"
-              className="block text-base font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-0.5"
             >
               Ver por mes
             </label>
@@ -286,7 +286,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               id="filter-month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="w-full h-14 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-4 text-xl font-bold text-slate-900"
+              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-3 text-base font-bold text-slate-900"
             >
               <option value="">Listado total (más reciente primero)</option>
               {availableMonths.map((ym) => (
@@ -298,31 +298,31 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
           </div>
 
           {/* Filtro por nota */}
-          <div className="min-w-[220px] flex-1">
+          <div className="min-w-[200px] flex-1">
             <label
               htmlFor="filter-note"
-              className="block text-base font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-0.5"
             >
               Filtrar por nota
             </label>
             <div className="relative">
-              <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 id="filter-note"
                 type="text"
                 value={noteQuery}
                 onChange={(e) => setNoteQuery(e.target.value)}
                 placeholder="Buscar palabra en nota..."
-                className="w-full h-14 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-11 pr-4 text-xl text-slate-900"
+                className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-9 pr-3 text-base text-slate-900"
               />
             </div>
           </div>
 
           {/* Filtro por monto */}
-          <div className="w-52">
+          <div className="w-44">
             <label
               htmlFor="filter-amount"
-              className="block text-base font-bold text-slate-700 mb-1"
+              className="block text-xs font-bold text-slate-700 mb-0.5"
             >
               Filtrar por monto
             </label>
@@ -333,7 +333,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               value={amountQuery}
               onChange={(e) => setAmountQuery(e.target.value)}
               placeholder="Ej: 225 o 39.63"
-              className="w-full h-14 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-4 text-xl text-slate-900 tabular-nums"
+              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-3 text-base text-slate-900 tabular-nums"
             />
           </div>
 
@@ -341,13 +341,13 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
           <button
             type="button"
             onClick={() => setOnlyWithNotes((prev) => !prev)}
-            className={`h-14 inline-flex items-center gap-2 rounded-2xl border-2 px-5 text-lg font-bold transition ${
+            className={`h-10 inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 text-sm font-bold transition ${
               onlyWithNotes
                 ? "bg-amber-200 border-amber-500 text-amber-950"
                 : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100"
             }`}
           >
-            <StickyNote className="w-5 h-5" />
+            <StickyNote className="w-4 h-4" />
             Solo con nota
           </button>
 
@@ -356,20 +356,20 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             <button
               type="button"
               onClick={clearFilters}
-              className="h-14 inline-flex items-center gap-2 rounded-2xl bg-slate-800 hover:bg-slate-900 text-white px-5 text-lg font-bold transition"
+              className="h-10 inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-3.5 text-sm font-bold transition"
             >
-              <X className="w-5 h-5" />
+              <X className="w-4 h-4" />
               Limpiar
             </button>
           )}
         </div>
 
         {/* Línea informativa del orden actual */}
-        <div className="max-w-[1440px] mx-auto mt-3 flex flex-wrap items-center justify-between gap-2 text-base font-semibold text-slate-600">
-          <div className="inline-flex items-center gap-2">
+        <div className="max-w-[1440px] mx-auto mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
+          <div className="inline-flex items-center gap-1.5">
             {isMonthly ? (
               <>
-                <ArrowUpNarrowWide className="w-5 h-5 text-blue-700" />
+                <ArrowUpNarrowWide className="w-4 h-4 text-blue-700" />
                 <span>
                   Mostrando <strong>{formatMonthLabel(selectedMonth)}</strong> ordenado del{" "}
                   <strong>1.º hasta fin de mes</strong>
@@ -377,7 +377,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               </>
             ) : (
               <>
-                <ArrowDownWideNarrow className="w-5 h-5 text-blue-700" />
+                <ArrowDownWideNarrow className="w-4 h-4 text-blue-700" />
                 <span>
                   Mostrando <strong>listado total</strong> ordenado de{" "}
                   <strong>más reciente a más antiguo</strong>
@@ -394,11 +394,11 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
       </section>
 
       {/* Tabla horizontal de movimientos */}
-      <main className="flex-1 max-w-[1440px] w-full mx-auto px-4 md:px-6 py-5">
+      <main className="flex-1 max-w-[1440px] w-full mx-auto px-3 md:px-5 py-2.5">
         {displayedTransactions.length === 0 ? (
-          <div className="rounded-3xl bg-white border-2 border-slate-200 p-12 text-center shadow-xs">
-            <FileText className="w-12 h-12 text-slate-400 mx-auto mb-3" />
-            <p className="text-2xl font-bold text-slate-800">
+          <div className="rounded-2xl bg-white border-2 border-slate-200 p-8 text-center shadow-xs">
+            <FileText className="w-10 h-10 text-slate-400 mx-auto mb-2" />
+            <p className="text-xl font-bold text-slate-800">
               {allTransactions.length === 0
                 ? "Esta cuenta todavía no tiene movimientos cargados."
                 : "No se encontraron movimientos con esos filtros."}
@@ -407,35 +407,35 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               <button
                 type="button"
                 onClick={clearFilters}
-                className="mt-5 rounded-2xl bg-blue-800 text-white px-7 py-3.5 text-xl font-bold"
+                className="mt-4 rounded-xl bg-blue-800 text-white px-5 py-2.5 text-base font-bold"
               >
                 Ver todos los movimientos
               </button>
             )}
           </div>
         ) : (
-          <div className="rounded-3xl bg-white border-2 border-slate-200 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto max-h-[calc(100vh-290px)] overflow-y-auto">
+          <div className="rounded-2xl bg-white border-2 border-slate-200 shadow-sm overflow-hidden">
+            <div className="overflow-x-auto max-h-[calc(100vh-175px)] overflow-y-auto">
               <table className="w-full border-collapse text-left">
                 <thead className="sticky top-0 z-10 bg-slate-900 text-white">
                   <tr>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide whitespace-nowrap w-36">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide whitespace-nowrap w-28">
                       Fecha
                     </th>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide">
                       Descripción
                     </th>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-36">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
                       Débito
                     </th>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-36">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
                       Crédito
                     </th>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-40">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-32">
                       Saldo
                     </th>
                     {canEditNotes && (
-                      <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-36">
+                      <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-28">
                         Nota
                       </th>
                     )}
@@ -457,12 +457,12 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         } hover:bg-blue-50/50 transition-colors`}
                       >
                         {/* Fecha */}
-                        <td className="py-4 px-5 text-xl font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-3.5 text-base font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
                           {formatDateDisplay(tx.txDate)}
                         </td>
 
                         {/* Descripción + Nota destacada debajo + detalle opcional al tocar */}
-                        <td className="py-4 px-5 align-top">
+                        <td className="py-2 px-3.5 align-top">
                           <button
                             type="button"
                             onClick={() =>
@@ -471,20 +471,20 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                             className="text-left w-full group"
                             title="Toca para ver oficina y número de documento"
                           >
-                            <div className="text-xl font-medium text-slate-900 leading-snug break-words">
+                            <div className="text-base font-medium text-slate-900 leading-snug break-words">
                               {tx.description}
                             </div>
                           </button>
 
                           {tx.note && (
-                            <div className="mt-2 inline-flex items-start gap-2 rounded-xl bg-amber-100 border border-amber-300 px-3.5 py-2 text-lg font-bold text-amber-950">
-                              <StickyNote className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
+                            <div className="mt-1 inline-flex items-start gap-1.5 rounded-lg bg-amber-100 border border-amber-300 px-2.5 py-0.5 text-sm font-bold text-amber-950">
+                              <StickyNote className="w-4 h-4 text-amber-700 shrink-0 mt-0.5" />
                               <span>{tx.note}</span>
                             </div>
                           )}
 
                           {isExpanded && (tx.oficina || tx.docNumber) && (
-                            <div className="mt-2 text-base text-slate-600 flex flex-wrap gap-4">
+                            <div className="mt-1 text-xs text-slate-600 flex flex-wrap gap-3">
                               {tx.oficina && (
                                 <span>
                                   <strong>Oficina:</strong> {tx.oficina}
@@ -500,28 +500,28 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         </td>
 
                         {/* Débito (vacío si es 0) */}
-                        <td className="py-4 px-5 text-right text-2xl font-extrabold text-red-700 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-3.5 text-right text-lg font-extrabold text-red-700 whitespace-nowrap align-top tabular-nums">
                           {debitoText}
                         </td>
 
                         {/* Crédito (vacío si es 0) */}
-                        <td className="py-4 px-5 text-right text-2xl font-extrabold text-emerald-700 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-3.5 text-right text-lg font-extrabold text-emerald-700 whitespace-nowrap align-top tabular-nums">
                           {creditoText}
                         </td>
 
                         {/* Saldo */}
-                        <td className="py-4 px-5 text-right text-2xl font-black text-slate-950 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-3.5 text-right text-lg font-black text-slate-950 whitespace-nowrap align-top tabular-nums">
                           {saldoText}
                         </td>
 
                         {/* Botón Nota (solo visible para Administrador) */}
                         {canEditNotes && (
-                          <td className="py-3.5 px-4 text-center align-top">
+                          <td className="py-1.5 px-3 text-center align-top">
                             <button
                               type="button"
                               disabled={offlineMode}
                               onClick={() => setEditingTx(tx)}
-                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-lg font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
+                              className={`inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-1 text-sm font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
                                 tx.note
                                   ? "bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
                                   : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
@@ -529,12 +529,12 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                             >
                               {tx.note ? (
                                 <>
-                                  <Pencil className="w-4 h-4" />
+                                  <Pencil className="w-3.5 h-3.5" />
                                   Editar
                                 </>
                               ) : (
                                 <>
-                                  <Plus className="w-5 h-5" />
+                                  <Plus className="w-4 h-4" />
                                   Nota
                                 </>
                               )}
