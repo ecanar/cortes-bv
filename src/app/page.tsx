@@ -181,6 +181,14 @@ export default function HomePage() {
               Actualizar
             </button>
 
+            <Link
+              href="/admin"
+              className="inline-flex items-center gap-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3.5 text-xl font-bold shadow-sm transition active:scale-95"
+            >
+              <ShieldCheck className="w-6 h-6" />
+              Admin
+            </Link>
+
             <button
               type="button"
               onClick={() => void handleLock()}
@@ -228,16 +236,6 @@ export default function HomePage() {
         )}
       </main>
 
-      {/* Acceso destacado al Panel Admin */}
-      <footer className="px-6 md:px-10 py-4 flex justify-end max-w-7xl w-full mx-auto">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-lg font-bold px-5 py-3 rounded-2xl shadow-md transition"
-        >
-          <ShieldCheck className="w-5 h-5" />
-          Panel Administrador
-        </Link>
-      </footer>
     </div>
   );
 }
