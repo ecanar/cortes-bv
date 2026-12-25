@@ -6,6 +6,7 @@ import { Lock, RefreshCw, ShieldCheck, WifiOff } from "lucide-react";
 import type { AccountSummary } from "@/types";
 import { PinPad } from "@/components/PinPad";
 import { AccountCard } from "@/components/AccountCard";
+import { TabletAutoLock } from "@/components/TabletAutoLock";
 import { loadAccountsCache, saveAccountsCache } from "@/lib/offline-cache";
 
 export default function HomePage() {
@@ -116,6 +117,10 @@ export default function HomePage() {
     setUnlocked(false);
   }
 
+  const handleAutoLock = useCallback(() => {
+    setUnlocked(false);
+  }, []);
+
   if (checkingAuth) {
     return (
       <div className="min-h-screen flex items-center justify-center bg-slate-100">
@@ -140,6 +145,7 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
+      <TabletAutoLock enabled={unlocked} onLock={handleAutoLock} />
       {/* Barra superior amplia */}
       <header className="bg-white border-b-2 border-slate-200 px-6 md:px-10 py-5 sticky top-0 z-20 shadow-xs">
         <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">

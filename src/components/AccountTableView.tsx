@@ -18,6 +18,7 @@ import {
 import type { AccountSummary, Transaction } from "@/types";
 import { formatAmount, formatDateDisplay, formatMonthLabel } from "@/lib/format";
 import { NoteModal } from "@/components/NoteModal";
+import { TabletAutoLock } from "@/components/TabletAutoLock";
 import { loadAccountTxCache, saveAccountTxCache } from "@/lib/offline-cache";
 
 interface AccountTableViewProps {
@@ -43,7 +44,18 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
   const [editingTx, setEditingTx] = useState<Transaction | null>(null);
   const [expandedTxId, setExpandedTxId] = useState<string | null>(null);
 
+  const handleAutoLock = useCallback(() => {
+    router.replace("/");
+  }, [router]);
+
   const loadData = useCallback(async () => {
+    if (
+      typeof window !== "undefined" &&
+      window.sessionStorage.getItem("cortesbv_tab_unlocked") !== "1"
+    ) {
+      router.replace("/");
+      return;
+    }
     setLoading(true);
     setError(null);
     try {
@@ -532,6 +544,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
         )}
       </main>
 
+      <TabletAutoLock enabled={true} onLock={handleAutoLock} />
       <NoteModal
         transaction={editingTx}
         onClose={() => setEditingTx(null)}
