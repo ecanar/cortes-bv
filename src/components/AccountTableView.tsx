@@ -496,13 +496,8 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         </td>
 
                         {/* Nota (visible para todos; solo lectura para usuario normal) */}
-                        <td className="py-2 px-3 align-top">
-                          {tx.note && (
-                            <span className="inline-flex items-start gap-1 rounded-lg bg-amber-100 border border-amber-300 px-2 py-0.5 text-sm font-bold text-amber-950 leading-snug break-words">
-                              <StickyNote className="w-3.5 h-3.5 text-amber-700 shrink-0 mt-0.5" />
-                              <span>{tx.note}</span>
-                            </span>
-                          )}
+                        <td className="py-2 px-3 align-top text-base font-normal text-slate-900 leading-snug break-words">
+                          {tx.note}
                         </td>
 
                         {/* Débito (vacío si es 0) */}
