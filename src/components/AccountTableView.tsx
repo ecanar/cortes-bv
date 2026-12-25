@@ -5,8 +5,6 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
-  ArrowDownWideNarrow,
-  ArrowUpNarrowWide,
   FileText,
   Pencil,
   Plus,
@@ -214,7 +212,6 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
     );
   }
 
-  const isMonthly = selectedMonth !== "";
   const typeLabel = account.type === "ahorro" ? "Ahorro" : "Cuenta Corriente";
 
   return (
@@ -351,6 +348,16 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             Solo con nota
           </button>
 
+          {/* Contador de movimientos */}
+          <div className="shrink-0">
+            <div className="text-xs font-bold text-slate-700 mb-0.5 text-center">
+              Movimientos
+            </div>
+            <div className="h-10 min-w-[4.5rem] inline-flex items-center justify-center rounded-xl border-2 border-slate-300 bg-slate-100 px-3 text-base font-black text-slate-900 tabular-nums">
+              {displayedTransactions.length}
+            </div>
+          </div>
+
           {/* Limpiar filtros */}
           {hasActiveFilters && (
             <button
@@ -362,34 +369,6 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               Limpiar
             </button>
           )}
-        </div>
-
-        {/* Línea informativa del orden actual */}
-        <div className="max-w-[1440px] mx-auto mt-1.5 flex flex-wrap items-center justify-between gap-2 text-xs font-semibold text-slate-600">
-          <div className="inline-flex items-center gap-1.5">
-            {isMonthly ? (
-              <>
-                <ArrowUpNarrowWide className="w-4 h-4 text-blue-700" />
-                <span>
-                  Mostrando <strong>{formatMonthLabel(selectedMonth)}</strong> ordenado del{" "}
-                  <strong>1.º hasta fin de mes</strong>
-                </span>
-              </>
-            ) : (
-              <>
-                <ArrowDownWideNarrow className="w-4 h-4 text-blue-700" />
-                <span>
-                  Mostrando <strong>listado total</strong> ordenado de{" "}
-                  <strong>más reciente a más antiguo</strong>
-                </span>
-              </>
-            )}
-          </div>
-
-          <div>
-            {displayedTransactions.length}{" "}
-            {displayedTransactions.length === 1 ? "movimiento" : "movimientos"}
-          </div>
         </div>
       </section>
 
@@ -415,7 +394,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
           </div>
         ) : (
           <div className="rounded-2xl bg-white border-2 border-slate-200 shadow-sm overflow-hidden">
-            <div className="overflow-x-auto max-h-[calc(100vh-175px)] overflow-y-auto">
+            <div className="overflow-x-auto max-h-[calc(100vh-150px)] overflow-y-auto">
               <table className="w-full border-collapse text-left">
                 <thead className="sticky top-0 z-10 bg-slate-900 text-white">
                   <tr>
