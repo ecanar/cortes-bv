@@ -46,8 +46,8 @@ const DEFAULT_ACCOUNTS_SEED: Omit<Account, "createdAt">[] = [
   { id: "acc-a1", name: "Programado", type: "ahorro", color: "#1D4ED8", fileCode: "PROG", sortOrder: 1 },
   { id: "acc-a2", name: "Producto", type: "ahorro", color: "#15803D", fileCode: "PROD", sortOrder: 2 },
   { id: "acc-a3", name: "Delivery", type: "ahorro", color: "#0F766E", fileCode: "DELI", sortOrder: 3 },
-  { id: "acc-c1", name: "Corriente 3336", type: "corriente", color: "#7E22CE", fileCode: "C3336", sortOrder: 4 },
-  { id: "acc-c2", name: "Corriente 3134", type: "corriente", color: "#C2410C", fileCode: "C3134", sortOrder: 5 },
+  { id: "acc-c2", name: "Corriente 3134", type: "corriente", color: "#C2410C", fileCode: "C3134", sortOrder: 4 },
+  { id: "acc-c1", name: "Corriente 3336", type: "corriente", color: "#7E22CE", fileCode: "C3336", sortOrder: 5 },
 ];
 
 function getDefaultPin(): string {
