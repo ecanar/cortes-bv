@@ -145,22 +145,19 @@ export default function HomePage() {
   return (
     <div className="min-h-screen bg-slate-100 flex flex-col">
       <TabletAutoLock enabled={unlocked} onLock={handleAutoLock} />
-      {/* Barra superior amplia */}
-      <header className="bg-white border-b-2 border-slate-200 px-6 md:px-10 py-5 sticky top-0 z-20 shadow-xs">
-        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+      {/* Barra superior compacta */}
+      <header className="bg-white border-b-2 border-slate-200 px-6 md:px-10 py-2.5 sticky top-0 z-20 shadow-xs">
+        <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 tracking-tight">
               Mis Cuentas
             </h1>
-            <p className="text-lg text-slate-600 font-medium">
-              Toca una cuenta para ver sus movimientos y notas
-            </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-2.5">
             {offlineMode && (
-              <div className="inline-flex items-center gap-2 rounded-2xl bg-amber-100 border-2 border-amber-300 px-4 py-2.5 text-amber-950 text-base font-bold">
-                <WifiOff className="w-5 h-5" />
+              <div className="inline-flex items-center gap-2 rounded-2xl bg-amber-100 border-2 border-amber-300 px-3.5 py-2 text-amber-950 text-sm font-bold">
+                <WifiOff className="w-4 h-4" />
                 <span>
                   Sin internet (copia guardada
                   {offlineSavedAt
@@ -175,18 +172,18 @@ export default function HomePage() {
               type="button"
               onClick={() => void fetchAccounts()}
               disabled={loadingAccounts}
-              className="inline-flex items-center gap-2.5 rounded-2xl bg-blue-800 hover:bg-blue-900 text-white px-6 py-3.5 text-xl font-bold shadow-sm transition active:scale-95 disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-xl bg-blue-800 hover:bg-blue-900 text-white px-4 py-2 text-base font-bold shadow-sm transition active:scale-95 disabled:opacity-60"
             >
-              <RefreshCw className={`w-6 h-6 ${loadingAccounts ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-5 h-5 ${loadingAccounts ? "animate-spin" : ""}`} />
               Actualizar
             </button>
 
             <button
               type="button"
               onClick={() => void handleLock()}
-              className="inline-flex items-center gap-2 rounded-2xl bg-slate-200 hover:bg-slate-300 text-slate-900 px-5 py-3.5 text-xl font-bold transition active:scale-95"
+              className="inline-flex items-center gap-2 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-900 px-4 py-2 text-base font-bold transition active:scale-95"
             >
-              <Lock className="w-5 h-5" />
+              <Lock className="w-4 h-4" />
               Bloquear
             </button>
           </div>
@@ -194,7 +191,7 @@ export default function HomePage() {
       </header>
 
       {/* Grid horizontal de las 5 cuentas */}
-      <main className="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-6 md:px-10 py-3.5">
         {error && (
           <div className="mb-6 rounded-2xl bg-red-50 border-2 border-red-300 p-5 text-xl font-semibold text-red-900">
             {error}
