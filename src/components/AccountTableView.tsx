@@ -119,8 +119,18 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
     }
 
     if (noteQuery.trim() !== "") {
-      const q = noteQuery.trim().toLowerCase();
-      list = list.filter((tx) => tx.note.toLowerCase().includes(q));
+      const normalizeText = (s: string) =>
+        String(s ?? "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      const tokens = normalizeText(noteQuery).split(" ").filter(Boolean);
+      list = list.filter((tx) => {
+        const haystack = normalizeText(tx.note);
+        return tokens.every((tok) => haystack.includes(tok));
+      });
     }
 
     if (amountQuery.trim() !== "") {

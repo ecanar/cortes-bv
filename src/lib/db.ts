@@ -109,11 +109,22 @@ function filterAndSortTransactions(
   }
 
   if (opts.noteQuery && opts.noteQuery.trim() !== "") {
-    const q = opts.noteQuery.trim().toLowerCase();
-    if (q === "__con_nota__") {
+    const raw = opts.noteQuery.trim();
+    if (raw.toLowerCase() === "__con_nota__") {
       list = list.filter((tx) => tx.note.trim().length > 0);
     } else {
-      list = list.filter((tx) => tx.note.toLowerCase().includes(q));
+      const normalizeText = (s: string) =>
+        String(s ?? "")
+          .normalize("NFD")
+          .replace(/[\u0300-\u036f]/g, "")
+          .replace(/\s+/g, " ")
+          .trim()
+          .toLowerCase();
+      const tokens = normalizeText(raw).split(" ").filter(Boolean);
+      list = list.filter((tx) => {
+        const haystack = normalizeText(tx.note);
+        return tokens.every((tok) => haystack.includes(tok));
+      });
     }
   }
 
