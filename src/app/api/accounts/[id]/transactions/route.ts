@@ -29,13 +29,9 @@ export async function GET(
     amountQuery,
   });
 
-  const safeTransactions = session.adminUnlocked
-    ? transactions
-    : transactions.map((tx) => ({ ...tx, note: "" }));
-
   return NextResponse.json({
     account,
-    transactions: safeTransactions,
+    transactions,
     availableMonths,
     totalCount,
     sortOrder: month ? "asc" : "desc",

@@ -297,28 +297,26 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             </select>
           </div>
 
-          {/* Filtro por nota (solo visible para Administrador) */}
-          {canEditNotes && (
-            <div className="min-w-[220px] flex-1">
-              <label
-                htmlFor="filter-note"
-                className="block text-base font-bold text-slate-700 mb-1"
-              >
-                Filtrar por nota
-              </label>
-              <div className="relative">
-                <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-                <input
-                  id="filter-note"
-                  type="text"
-                  value={noteQuery}
-                  onChange={(e) => setNoteQuery(e.target.value)}
-                  placeholder="Buscar palabra en nota..."
-                  className="w-full h-14 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-11 pr-4 text-xl text-slate-900"
-                />
-              </div>
+          {/* Filtro por nota */}
+          <div className="min-w-[220px] flex-1">
+            <label
+              htmlFor="filter-note"
+              className="block text-base font-bold text-slate-700 mb-1"
+            >
+              Filtrar por nota
+            </label>
+            <div className="relative">
+              <Search className="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <input
+                id="filter-note"
+                type="text"
+                value={noteQuery}
+                onChange={(e) => setNoteQuery(e.target.value)}
+                placeholder="Buscar palabra en nota..."
+                className="w-full h-14 rounded-2xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-11 pr-4 text-xl text-slate-900"
+              />
             </div>
-          )}
+          </div>
 
           {/* Filtro por monto */}
           <div className="w-52">
@@ -339,21 +337,19 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             />
           </div>
 
-          {/* Botón rápido Solo con nota (solo visible para Administrador) */}
-          {canEditNotes && (
-            <button
-              type="button"
-              onClick={() => setOnlyWithNotes((prev) => !prev)}
-              className={`h-14 inline-flex items-center gap-2 rounded-2xl border-2 px-5 text-lg font-bold transition ${
-                onlyWithNotes
-                  ? "bg-amber-200 border-amber-500 text-amber-950"
-                  : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100"
-              }`}
-            >
-              <StickyNote className="w-5 h-5" />
-              Solo con nota
-            </button>
-          )}
+          {/* Botón rápido Solo con nota */}
+          <button
+            type="button"
+            onClick={() => setOnlyWithNotes((prev) => !prev)}
+            className={`h-14 inline-flex items-center gap-2 rounded-2xl border-2 px-5 text-lg font-bold transition ${
+              onlyWithNotes
+                ? "bg-amber-200 border-amber-500 text-amber-950"
+                : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100"
+            }`}
+          >
+            <StickyNote className="w-5 h-5" />
+            Solo con nota
+          </button>
 
           {/* Limpiar filtros */}
           {hasActiveFilters && (
@@ -480,7 +476,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                             </div>
                           </button>
 
-                          {canEditNotes && tx.note && (
+                          {tx.note && (
                             <div className="mt-2 inline-flex items-start gap-2 rounded-xl bg-amber-100 border border-amber-300 px-3.5 py-2 text-lg font-bold text-amber-950">
                               <StickyNote className="w-5 h-5 text-amber-700 shrink-0 mt-0.5" />
                               <span>{tx.note}</span>
