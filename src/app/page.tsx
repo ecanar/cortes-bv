@@ -61,13 +61,8 @@ export default function HomePage() {
         typeof window !== "undefined" &&
         window.sessionStorage.getItem("cortesbv_tab_unlocked") === "1";
 
-      if (data.adminUnlocked) {
-        setUnlocked(true);
-        await fetchAccounts();
-        return;
-      }
-
-      if (data.tabletUnlocked && tabUnlocked) {
+      // Siempre exigir el PIN de 4 dígitos al abrir una nueva ventana/app
+      if ((data.tabletUnlocked || data.adminUnlocked) && tabUnlocked) {
         setUnlocked(true);
         await fetchAccounts();
         return;
