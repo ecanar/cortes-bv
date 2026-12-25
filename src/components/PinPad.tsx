@@ -1,8 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Delete, Lock, ShieldCheck } from "lucide-react";
+import { Delete, Lock } from "lucide-react";
 
 interface PinPadProps {
   onSuccess: () => void;
@@ -152,17 +151,6 @@ export function PinPad({ onSuccess }: PinPadProps) {
             </button>
           </div>
         </div>
-      </div>
-
-      {/* Acceso destacado para el administrador */}
-      <div className="mt-4 flex justify-end">
-        <Link
-          href="/admin"
-          className="inline-flex items-center gap-2.5 bg-emerald-700 hover:bg-emerald-800 active:scale-95 text-white text-lg font-bold px-5 py-3 rounded-2xl shadow-md transition"
-        >
-          <ShieldCheck className="w-5 h-5" />
-          Panel Administrador
-        </Link>
       </div>
     </div>
   );

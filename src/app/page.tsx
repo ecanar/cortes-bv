@@ -1,8 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import Link from "next/link";
-import { Lock, RefreshCw, ShieldCheck, WifiOff } from "lucide-react";
+import { Lock, RefreshCw, WifiOff } from "lucide-react";
 import type { AccountSummary } from "@/types";
 import { PinPad } from "@/components/PinPad";
 import { AccountCard } from "@/components/AccountCard";
@@ -181,14 +180,6 @@ export default function HomePage() {
               <RefreshCw className={`w-6 h-6 ${loadingAccounts ? "animate-spin" : ""}`} />
               Actualizar
             </button>
-
-            <Link
-              href="/admin"
-              className="inline-flex items-center gap-2.5 rounded-2xl bg-emerald-700 hover:bg-emerald-800 text-white px-5 py-3.5 text-xl font-bold shadow-sm transition active:scale-95"
-            >
-              <ShieldCheck className="w-6 h-6" />
-              Admin
-            </Link>
 
             <button
               type="button"
