@@ -33,6 +33,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [offlineMode, setOfflineMode] = useState(false);
+  const [canEditNotes, setCanEditNotes] = useState(false);
 
   // Filtros
   const [selectedMonth, setSelectedMonth] = useState<string>(""); // "" = Listado total
@@ -73,10 +74,12 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
         account: AccountSummary;
         transactions: Transaction[];
         availableMonths: string[];
+        canEditNotes?: boolean;
       };
       setAccount(data.account);
       setAllTransactions(data.transactions);
       setAvailableMonths(data.availableMonths);
+      setCanEditNotes(Boolean(data.canEditNotes));
       setOfflineMode(false);
       saveAccountTxCache(accountId, {
         account: data.account,
@@ -431,9 +434,11 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                     <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-40">
                       Saldo
                     </th>
-                    <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-36">
-                      Nota
-                    </th>
+                    {canEditNotes && (
+                      <th className="py-4 px-5 text-lg font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-36">
+                        Nota
+                      </th>
+                    )}
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-slate-200">
@@ -509,31 +514,33 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                           {saldoText}
                         </td>
 
-                        {/* Botón Nota */}
-                        <td className="py-3.5 px-4 text-center align-top">
-                          <button
-                            type="button"
-                            disabled={offlineMode}
-                            onClick={() => setEditingTx(tx)}
-                            className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-lg font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
-                              tx.note
-                                ? "bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
-                                : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
-                            }`}
-                          >
-                            {tx.note ? (
-                              <>
-                                <Pencil className="w-4 h-4" />
-                                Editar
-                              </>
-                            ) : (
-                              <>
-                                <Plus className="w-5 h-5" />
-                                Nota
-                              </>
-                            )}
-                          </button>
-                        </td>
+                        {/* Botón Nota (solo visible para Administrador) */}
+                        {canEditNotes && (
+                          <td className="py-3.5 px-4 text-center align-top">
+                            <button
+                              type="button"
+                              disabled={offlineMode}
+                              onClick={() => setEditingTx(tx)}
+                              className={`inline-flex items-center justify-center gap-1.5 rounded-xl px-4 py-2.5 text-lg font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
+                                tx.note
+                                  ? "bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
+                                  : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
+                              }`}
+                            >
+                              {tx.note ? (
+                                <>
+                                  <Pencil className="w-4 h-4" />
+                                  Editar
+                                </>
+                              ) : (
+                                <>
+                                  <Plus className="w-5 h-5" />
+                                  Nota
+                                </>
+                              )}
+                            </button>
+                          </td>
+                        )}
                       </tr>
                     );
                   })}
@@ -545,11 +552,13 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
       </main>
 
       <TabletAutoLock enabled={true} onLock={handleAutoLock} />
-      <NoteModal
-        transaction={editingTx}
-        onClose={() => setEditingTx(null)}
-        onSave={handleSaveNote}
-      />
+      {canEditNotes && (
+        <NoteModal
+          transaction={editingTx}
+          onClose={() => setEditingTx(null)}
+          onSave={handleSaveNote}
+        />
+      )}
     </div>
   );
 }

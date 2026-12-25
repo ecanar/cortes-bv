@@ -1,13 +1,16 @@
 import { NextResponse } from "next/server";
-import { requireTabletOrAdmin } from "@/lib/auth";
+import { requireAdmin } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export async function PATCH(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  if (!(await requireTabletOrAdmin())) {
-    return NextResponse.json({ error: "No autorizado" }, { status: 401 });
+  if (!(await requireAdmin())) {
+    return NextResponse.json(
+      { error: "Solo el administrador puede editar notas." },
+      { status: 403 }
+    );
   }
 
   const { id } = await context.params;

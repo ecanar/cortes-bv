@@ -1,12 +1,13 @@
 import { NextResponse } from "next/server";
-import { requireTabletOrAdmin } from "@/lib/auth";
+import { getSessionState } from "@/lib/auth";
 import { db } from "@/lib/db";
 
 export async function GET(
   req: Request,
   context: { params: Promise<{ id: string }> }
 ) {
-  if (!(await requireTabletOrAdmin())) {
+  const session = await getSessionState();
+  if (!session.tabletUnlocked && !session.adminUnlocked) {
     return NextResponse.json({ error: "No autorizado" }, { status: 401 });
   }
 
@@ -34,5 +35,6 @@ export async function GET(
     availableMonths,
     totalCount,
     sortOrder: month ? "asc" : "desc",
+    canEditNotes: session.adminUnlocked,
   });
 }
