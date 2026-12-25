@@ -1,0 +1,25 @@
+{
+  "name": "Mis Cuentas Bancarias",
+  "short_name": "Mis Cuentas",
+  "description": "Consulta simple y clara de cortes de cuentas bancarias",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "lang": "es",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
