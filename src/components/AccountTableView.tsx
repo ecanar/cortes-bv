@@ -34,9 +34,10 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
   const [canEditNotes, setCanEditNotes] = useState(false);
 
   // Filtros
-  const [selectedMonth, setSelectedMonth] = useState<string>(""); // "" = Listado total
+  const [selectedMonth, setSelectedMonth] = useState<string>(""); // "" = Listado Total
+  const [descriptionQuery, setDescriptionQuery] = useState<string>("");
   const [noteQuery, setNoteQuery] = useState<string>("");
-  const [onlyWithNotes, setOnlyWithNotes] = useState<boolean>(false);
+  const [noteFilter, setNoteFilter] = useState<"all" | "with" | "without">("all");
   const [amountQuery, setAmountQuery] = useState<string>("");
 
   // Modal de notas y detalle expandible de fila (Oficina / Nº Documento)
@@ -114,21 +115,32 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
       list = list.filter((tx) => tx.txDate.startsWith(selectedMonth));
     }
 
-    if (onlyWithNotes) {
+    if (noteFilter === "with") {
       list = list.filter((tx) => tx.note.trim().length > 0);
+    } else if (noteFilter === "without") {
+      list = list.filter((tx) => tx.note.trim().length === 0);
+    }
+
+    const normalizeText = (s: string) =>
+      String(s ?? "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+
+    if (descriptionQuery.trim() !== "") {
+      const tokens = normalizeText(descriptionQuery).split(" ").filter(Boolean);
+      list = list.filter((tx) => {
+        const haystack = normalizeText(tx.description ?? "");
+        return tokens.every((tok) => haystack.includes(tok));
+      });
     }
 
     if (noteQuery.trim() !== "") {
-      const normalizeText = (s: string) =>
-        String(s ?? "")
-          .normalize("NFD")
-          .replace(/[\u0300-\u036f]/g, "")
-          .replace(/\s+/g, " ")
-          .trim()
-          .toLowerCase();
       const tokens = normalizeText(noteQuery).split(" ").filter(Boolean);
       list = list.filter((tx) => {
-        const haystack = normalizeText(`${tx.note ?? ""} ${tx.description ?? ""}`);
+        const haystack = normalizeText(tx.note ?? "");
         return tokens.every((tok) => haystack.includes(tok));
       });
     }
@@ -159,14 +171,19 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
     }
 
     return [...list].sort((a, b) => (isMonthly ? a.seq - b.seq : b.seq - a.seq));
-  }, [allTransactions, selectedMonth, onlyWithNotes, noteQuery, amountQuery]);
+  }, [allTransactions, selectedMonth, noteFilter, descriptionQuery, noteQuery, amountQuery]);
 
   const hasActiveFilters =
-    selectedMonth !== "" || onlyWithNotes || noteQuery.trim() !== "" || amountQuery.trim() !== "";
+    selectedMonth !== "" ||
+    noteFilter !== "all" ||
+    descriptionQuery.trim() !== "" ||
+    noteQuery.trim() !== "" ||
+    amountQuery.trim() !== "";
 
   function clearFilters() {
     setSelectedMonth("");
-    setOnlyWithNotes(false);
+    setNoteFilter("all");
+    setDescriptionQuery("");
     setNoteQuery("");
     setAmountQuery("");
   }
@@ -278,14 +295,14 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
         </div>
       </header>
 
-      {/* Barra de filtros horizontal compacta */}
-      <section className="bg-white border-b-2 border-slate-200 px-5 py-2 shadow-xs">
-        <div className="max-w-[1440px] mx-auto flex flex-wrap items-end gap-3">
+      {/* Barra de filtros horizontal en una sola fila */}
+      <section className="bg-white border-b-2 border-slate-200 px-3 md:px-4 py-2 shadow-xs">
+        <div className="max-w-[1440px] mx-auto flex flex-nowrap items-end gap-2 overflow-x-auto">
           {/* Selector de mes */}
-          <div className="min-w-[230px] flex-1">
+          <div className="w-[150px] lg:w-[175px] shrink-0">
             <label
               htmlFor="filter-month"
-              className="block text-xs font-bold text-slate-700 mb-0.5"
+              className="block text-[11px] font-bold text-slate-700 mb-0.5 truncate"
             >
               Ver por mes
             </label>
@@ -293,9 +310,9 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               id="filter-month"
               value={selectedMonth}
               onChange={(e) => setSelectedMonth(e.target.value)}
-              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-3 text-base font-bold text-slate-900"
+              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-2.5 text-sm font-bold text-slate-900"
             >
-              <option value="">Listado total (más reciente primero)</option>
+              <option value="">Listado Total</option>
               {availableMonths.map((ym) => (
                 <option key={ym} value={ym}>
                   {formatMonthLabel(ym)} (del 1.º a fin de mes)
@@ -304,34 +321,55 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             </select>
           </div>
 
-          {/* Buscador por nota o descripción */}
-          <div className="min-w-[200px] flex-1">
+          {/* Buscador por descripción */}
+          <div className="min-w-[130px] flex-[1.2]">
             <label
-              htmlFor="filter-note"
-              className="block text-xs font-bold text-slate-700 mb-0.5"
+              htmlFor="filter-description"
+              className="block text-[11px] font-bold text-slate-700 mb-0.5 truncate"
             >
-              Buscar (nota o descripción)
+              Descripción
             </label>
             <div className="relative">
-              <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+              <input
+                id="filter-description"
+                type="text"
+                value={descriptionQuery}
+                onChange={(e) => setDescriptionQuery(e.target.value)}
+                placeholder="Ej: pago, meer..."
+                className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-8 pr-2 text-sm text-slate-900"
+              />
+            </div>
+          </div>
+
+          {/* Buscador por nota */}
+          <div className="min-w-[110px] flex-1">
+            <label
+              htmlFor="filter-note"
+              className="block text-[11px] font-bold text-slate-700 mb-0.5 truncate"
+            >
+              Nota
+            </label>
+            <div className="relative">
+              <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
               <input
                 id="filter-note"
                 type="text"
                 value={noteQuery}
                 onChange={(e) => setNoteQuery(e.target.value)}
-                placeholder="Ej: internet, luz, diners..."
-                className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-9 pr-3 text-base text-slate-900"
+                placeholder="Ej: luz, internet..."
+                className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 pl-8 pr-2 text-sm text-slate-900"
               />
             </div>
           </div>
 
           {/* Filtro por monto */}
-          <div className="w-44">
+          <div className="w-[105px] lg:w-[120px] shrink-0">
             <label
               htmlFor="filter-amount"
-              className="block text-xs font-bold text-slate-700 mb-0.5"
+              className="block text-[11px] font-bold text-slate-700 mb-0.5 truncate"
             >
-              Filtrar por monto
+              Monto
             </label>
             <input
               id="filter-amount"
@@ -339,31 +377,44 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               inputMode="decimal"
               value={amountQuery}
               onChange={(e) => setAmountQuery(e.target.value)}
-              placeholder="Ej: 225 o 39.63"
-              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-3 text-base text-slate-900 tabular-nums"
+              placeholder="Ej: 39.63"
+              className="w-full h-10 rounded-xl border-2 border-slate-300 focus:border-blue-700 focus:outline-none bg-slate-50 px-2.5 text-sm text-slate-900 tabular-nums"
             />
           </div>
 
-          {/* Botón rápido Solo con nota */}
+          {/* Botón rápido Solo Nota */}
           <button
             type="button"
-            onClick={() => setOnlyWithNotes((prev) => !prev)}
-            className={`h-10 inline-flex items-center gap-1.5 rounded-xl border-2 px-3.5 text-sm font-bold transition ${
-              onlyWithNotes
+            onClick={() => setNoteFilter((prev) => (prev === "with" ? "all" : "with"))}
+            className={`h-10 shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl border-2 px-2.5 text-xs lg:text-sm font-bold transition ${
+              noteFilter === "with"
                 ? "bg-amber-200 border-amber-500 text-amber-950"
                 : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100"
             }`}
           >
-            <StickyNote className="w-4 h-4" />
-            Solo con nota
+            <StickyNote className="w-3.5 h-3.5" />
+            Solo Nota
+          </button>
+
+          {/* Botón rápido Sin Nota */}
+          <button
+            type="button"
+            onClick={() => setNoteFilter((prev) => (prev === "without" ? "all" : "without"))}
+            className={`h-10 shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl border-2 px-2.5 text-xs lg:text-sm font-bold transition ${
+              noteFilter === "without"
+                ? "bg-rose-200 border-rose-500 text-rose-950"
+                : "bg-slate-50 border-slate-300 text-slate-800 hover:bg-slate-100"
+            }`}
+          >
+            Sin Nota
           </button>
 
           {/* Contador de movimientos */}
           <div className="shrink-0">
-            <div className="text-xs font-bold text-slate-700 mb-0.5 text-center">
-              Movimientos
+            <div className="text-[11px] font-bold text-slate-700 mb-0.5 text-center">
+              Mov.
             </div>
-            <div className="h-10 min-w-[4.5rem] inline-flex items-center justify-center rounded-xl border-2 border-slate-300 bg-slate-100 px-3 text-base font-black text-slate-900 tabular-nums">
+            <div className="h-10 min-w-[3.25rem] inline-flex items-center justify-center rounded-xl border-2 border-slate-300 bg-slate-100 px-2 text-sm font-black text-slate-900 tabular-nums">
               {displayedTransactions.length}
             </div>
           </div>
@@ -373,9 +424,10 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
             <button
               type="button"
               onClick={clearFilters}
-              className="h-10 inline-flex items-center gap-1.5 rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-3.5 text-sm font-bold transition"
+              title="Limpiar filtros"
+              className="h-10 shrink-0 whitespace-nowrap inline-flex items-center gap-1 rounded-xl bg-slate-800 hover:bg-slate-900 text-white px-2.5 text-xs lg:text-sm font-bold transition"
             >
-              <X className="w-4 h-4" />
+              <X className="w-3.5 h-3.5" />
               Limpiar
             </button>
           )}
