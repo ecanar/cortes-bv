@@ -466,7 +466,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                     <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide min-w-[260px]">
                       Descripción
                     </th>
-                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide w-32 md:w-36 lg:w-44">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide w-36 md:w-40 lg:w-48">
                       Nota
                     </th>
                     <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
