@@ -460,27 +460,27 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               <table className="w-full border-collapse text-left">
                 <thead className="sticky top-0 z-10 bg-slate-900 text-white">
                   <tr>
-                    <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide whitespace-nowrap w-24">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide whitespace-nowrap w-20">
                       Fecha
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide min-w-[260px]">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide min-w-[260px]">
                       Descripción
                     </th>
-                    <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide w-32 md:w-36 lg:w-44">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide w-32 md:w-36 lg:w-44">
                       Nota
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
                       Débito
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
                       Crédito
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
+                    <th className="py-2 px-1.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
                       Saldo
                     </th>
                     {canEditNotes && (
-                      <th className="py-2 px-2 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-20">
-                        Acción
+                      <th className="py-2 px-1 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-12">
+                        Acc.
                       </th>
                     )}
                   </tr>
@@ -501,12 +501,12 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         } hover:bg-blue-50/50 transition-colors`}
                       >
                         {/* Fecha */}
-                        <td className="py-2 px-3 text-base font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-1.5 text-base font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
                           {formatDateDisplay(tx.txDate)}
                         </td>
 
                         {/* Descripción + detalle opcional al tocar */}
-                        <td className="py-2 px-3.5 align-top">
+                        <td className="py-2 px-1.5 align-top">
                           <button
                             type="button"
                             onClick={() =>
@@ -537,47 +537,44 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         </td>
 
                         {/* Nota (visible para todos; solo lectura para usuario normal) */}
-                        <td className="py-2 px-3 align-top text-base font-normal text-slate-900 leading-snug break-words">
+                        <td className="py-2 px-1.5 align-top text-base font-normal text-slate-900 leading-snug break-words">
                           {tx.note}
                         </td>
 
                         {/* Débito (vacío si es 0) */}
-                        <td className="py-2 px-3.5 text-right text-lg font-extrabold text-red-700 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-1.5 text-right text-lg font-extrabold text-red-700 whitespace-nowrap align-top tabular-nums">
                           {debitoText}
                         </td>
 
                         {/* Crédito (vacío si es 0) */}
-                        <td className="py-2 px-3.5 text-right text-lg font-extrabold text-emerald-700 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-1.5 text-right text-lg font-extrabold text-emerald-700 whitespace-nowrap align-top tabular-nums">
                           {creditoText}
                         </td>
 
                         {/* Saldo */}
-                        <td className="py-2 px-3.5 text-right text-lg font-black text-slate-950 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-1.5 text-right text-lg font-black text-slate-950 whitespace-nowrap align-top tabular-nums">
                           {saldoText}
                         </td>
 
                         {/* Botón Nota (solo visible para Administrador) */}
                         {canEditNotes && (
-                          <td className="py-1.5 px-2 text-center align-top">
+                          <td className="py-1.5 px-1 text-center align-top">
                             <button
                               type="button"
                               disabled={offlineMode}
                               onClick={() => setEditingTx(tx)}
                               title={tx.note ? "Editar nota" : "Agregar nota"}
                               aria-label={tx.note ? "Editar nota" : "Agregar nota"}
-                              className={`inline-flex items-center justify-center gap-1 rounded-lg py-1 text-sm font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
+                              className={`inline-flex items-center justify-center rounded-lg p-1.5 text-sm font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
                                 tx.note
-                                  ? "px-2 bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
-                                  : "px-2 bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
+                                  ? "bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
+                                  : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
                               }`}
                             >
                               {tx.note ? (
                                 <Pencil className="w-4 h-4" />
                               ) : (
-                                <>
-                                  <Plus className="w-4 h-4" />
-                                  Nota
-                                </>
+                                <Plus className="w-4 h-4" />
                               )}
                             </button>
                           </td>
