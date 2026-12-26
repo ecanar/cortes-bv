@@ -460,13 +460,13 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
               <table className="w-full border-collapse text-left">
                 <thead className="sticky top-0 z-10 bg-slate-900 text-white">
                   <tr>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide whitespace-nowrap w-28">
+                    <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide whitespace-nowrap w-24">
                       Fecha
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide min-w-[260px]">
                       Descripción
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide w-48 lg:w-56">
+                    <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide w-32 md:w-36 lg:w-44">
                       Nota
                     </th>
                     <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
@@ -479,7 +479,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                       Saldo
                     </th>
                     {canEditNotes && (
-                      <th className="py-2 px-3 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-24">
+                      <th className="py-2 px-2 text-sm font-extrabold uppercase tracking-wide text-center whitespace-nowrap w-20">
                         Acción
                       </th>
                     )}
@@ -501,7 +501,7 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                         } hover:bg-blue-50/50 transition-colors`}
                       >
                         {/* Fecha */}
-                        <td className="py-2 px-3.5 text-base font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
+                        <td className="py-2 px-3 text-base font-bold text-slate-900 whitespace-nowrap align-top tabular-nums">
                           {formatDateDisplay(tx.txDate)}
                         </td>
 
@@ -558,22 +558,21 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
 
                         {/* Botón Nota (solo visible para Administrador) */}
                         {canEditNotes && (
-                          <td className="py-1.5 px-3 text-center align-top">
+                          <td className="py-1.5 px-2 text-center align-top">
                             <button
                               type="button"
                               disabled={offlineMode}
                               onClick={() => setEditingTx(tx)}
-                              className={`inline-flex items-center justify-center gap-1 rounded-lg px-2.5 py-1 text-sm font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
+                              title={tx.note ? "Editar nota" : "Agregar nota"}
+                              aria-label={tx.note ? "Editar nota" : "Agregar nota"}
+                              className={`inline-flex items-center justify-center gap-1 rounded-lg py-1 text-sm font-bold border-2 transition active:scale-95 disabled:opacity-40 ${
                                 tx.note
-                                  ? "bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
-                                  : "bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
+                                  ? "px-2 bg-amber-100 border-amber-400 text-amber-950 hover:bg-amber-200"
+                                  : "px-2 bg-slate-100 border-slate-300 text-slate-800 hover:bg-blue-100 hover:border-blue-400"
                               }`}
                             >
                               {tx.note ? (
-                                <>
-                                  <Pencil className="w-3.5 h-3.5" />
-                                  Editar
-                                </>
+                                <Pencil className="w-4 h-4" />
                               ) : (
                                 <>
                                   <Plus className="w-4 h-4" />
