@@ -469,13 +469,13 @@ export function AccountTableView({ accountId }: AccountTableViewProps) {
                     <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide w-48 lg:w-56">
                       Nota
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
                       Débito
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-24">
                       Crédito
                     </th>
-                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-32">
+                    <th className="py-2 px-3.5 text-sm font-extrabold uppercase tracking-wide text-right whitespace-nowrap w-28">
                       Saldo
                     </th>
                     {canEditNotes && (
