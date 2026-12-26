@@ -29,13 +29,13 @@ export function formatAmount(cents: number | null | undefined, blankIfZero = fal
 }
 
 /**
- * Convierte "YYYY-MM-DD" a "DD/MM/YYYY" para mostrar a la usuaria.
+ * Convierte "YYYY-MM-DD" a "DD/MM/AA" para mostrar a la usuaria.
  */
 export function formatDateDisplay(isoDate: string | null | undefined): string {
   if (!isoDate) return "Sin cortes";
   const parts = isoDate.split("-");
   if (parts.length !== 3) return isoDate;
-  return `${parts[2]}/${parts[1]}/${parts[0]}`;
+  return `${parts[2]}/${parts[1]}/${parts[0].slice(-2)}`;
 }
 
 /**
